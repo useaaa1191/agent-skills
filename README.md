@@ -343,6 +343,20 @@ Every skill follows a consistent anatomy:
 
 ---
 
+## Venice workflow and entry points
+
+**This repository does not install or run Venice.** In the Claude Code plugin, the [session hook](hooks/hooks.json) runs [session-start.sh](hooks/session-start.sh) to load [skill discovery instructions](skills/using-agent-skills/SKILL.md). You can also invoke a workflow directly: [`/spec`](.claude/commands/spec.md) asks the agent to use [spec-driven development](skills/spec-driven-development/SKILL.md).
+
+Venice is a separate set of instructions. The paths below are relative to each optional package, not this repository.
+
+- **Persona (`venice-persona-src`):** `agent.md` defines how to interpret a request, act, verify, and respond. It points to `skill.md` for capabilities and `soul.md` for voice.
+- **Skills (`venice-skills-package`):** `MANIFEST.txt` lists workflows under `.agents/skills/<name>/SKILL.md` and `.claude/skills/<name>/SKILL.md`. For a request to automate a job, `automate-anything` guides the agent through defining the goal, capturing the process, choosing feedback and a trigger, then designing the bot.
+- **T3 Code (`venice-t3code`):** After setup, start a new session. Codex reads `AGENTS.md`; Claude Code reads `CLAUDE.md`. Both files embed the persona rules and describe how to use the host agent's tools. The theme only changes appearance.
+
+The host agent supplies the model and tools. Without a media tool, the agent returns a prompt. The T3 Code workflow writes bot definitions to files; deploying a live bot requires a separate service.
+
+---
+
 ## Project Structure
 
 ```
